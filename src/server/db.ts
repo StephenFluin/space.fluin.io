@@ -10,8 +10,12 @@ import type {
   StageTiming,
 } from '../shared/models';
 
-/** Root folder for the database, uploaded media and reconstruction workspaces. */
-export const DATA_DIR = resolve(process.env['SPACE_DATA_DIR'] ?? 'data');
+/**
+ * Root folder for the database, uploaded media and reconstruction workspaces.
+ * Kept outside the project (and outside /home) so the hundreds of GB of COLMAP
+ * workspaces stay out of home-folder backups. SPACE_DATA_DIR overrides it.
+ */
+export const DATA_DIR = resolve(process.env['SPACE_DATA_DIR'] ?? '/extra/space.fluin.io');
 
 // Kept on globalThis so dev-server reloads of server.ts reuse the open connection.
 const KEY = Symbol.for('space.fluin.io/db');

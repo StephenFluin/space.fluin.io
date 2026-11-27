@@ -40,7 +40,7 @@ videos ─┴─ ffmpeg frame sampling ──► features ► matching ► spars
   estimated over that step's recent samples, separately per quality preset when it has samples. The
   pre-run estimate, the live ETA and the per-step expectations all use it, so they improve with
   every run.
-- **Several servers** (e.g. `ng serve` and a production build) can share one `data/` folder: claims
+- **Several servers** (e.g. `ng serve` and a production build) can share one data folder: claims
   are atomic, each run records its worker's pid, and cancel requests reach whichever process owns the run.
 
 ## Interior and exterior: separate projects
@@ -88,8 +88,9 @@ npm run build
 npm run serve:ssr:space.fluin.io   # http://localhost:4000, PORT to change
 ```
 
-Everything (SQLite database, uploads, job workspaces) goes in `./data`, or in `SPACE_DATA_DIR` if set.
-Each run keeps its full COLMAP workspace in `data/projects/<id>/jobs/<job>/`, including `job.log`, the sparse model and
+Everything (SQLite database, uploads, job workspaces) goes in `/extra/space.fluin.io`, or in `SPACE_DATA_DIR` if set.
+It lives outside the project so the large COLMAP workspaces stay out of home-folder backups.
+Each run keeps its full COLMAP workspace in `<data dir>/projects/<id>/jobs/<job>/`, including `job.log`, the sparse model and
 `dense/fused.ply`, so you can open the results in the COLMAP GUI or MeshLab.
 
 Video-heavy runs try COLMAP's global mapper first, because it places every frame in one model. Its result is then
